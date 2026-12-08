@@ -1505,3 +1505,25 @@ zen-library {
   pointer-events: none;
   background: var(--zen-primary-color);
 }
+
+/* Tabs currently on screen in another synced window (see ZenTabsInOtherWindows.sys.mjs).
+   A small ring at the end of the tab, or in the top corner for Essentials. Not a dashed
+   outline: Zen already uses one for tabs in developer mode. */
+
+@media (-moz-pref("zen.window-sync.indicate-tabs-in-other-windows")) {
+  .tabbrowser-tab[zen-shown-in-other-window]:not(:hover) > .tab-stack > .tab-content {
+    background-image: radial-gradient(
+      circle,
+      transparent 0 2px,
+      var(--zen-primary-color) 2.5px 3.5px,
+      transparent 4px
+    );
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    background-size: 9px 9px;
+  }
+
+  .tabbrowser-tab[zen-essential][zen-shown-in-other-window] > .tab-stack > .tab-content {
+    background-position: right 4px top 4px;
+  }
+}

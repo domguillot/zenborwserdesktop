@@ -4,5 +4,6 @@
 
 EXTRA_JS_MODULES.zen += [
   "ZenSessionManager.sys.mjs",
+  "ZenTabsInOtherWindows.sys.mjs",
   "ZenWindowSync.sys.mjs",
 ]
