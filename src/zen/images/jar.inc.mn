@@ -12,6 +12,7 @@
         content/browser/zen-images/tweed-bg-1x.png                              (../../zen/images/tweed-bg-1x.png)
         content/browser/zen-images/tweed-bg-1.5x.png                            (../../zen/images/tweed-bg-1.5x.png)
         content/browser/zen-images/note-indicator.svg                           (../../zen/images/note-indicator.svg)
+        content/browser/zen-images/shown-in-other-window.svg                    (../../zen/images/shown-in-other-window.svg)
 
         content/browser/zen-images/downloads/download.svg                       (../../zen/images/downloads/download.svg)
         content/browser/zen-images/downloads/archive.svg                        (../../zen/images/downloads/archive.svg)

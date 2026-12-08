@@ -12,7 +12,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
  * Attribute set on a tab when the same (synced) tab is currently on screen
  * in another window. Selecting it here would move its page away from that
  * other window, so the tab strip gives a hint about it.
- * The look (a small ring) is in vertical-tabs.css, behind the
+ * The look (a small "two windows" icon) is in vertical-tabs.css, behind the
  * "zen.window-sync.indicate-tabs-in-other-windows" pref.
  */
 export const SHOWN_IN_OTHER_WINDOW_ATTR = "zen-shown-in-other-window";

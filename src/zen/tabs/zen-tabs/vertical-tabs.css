@@ -1507,23 +1507,32 @@ zen-library {
 }
 
 /* Tabs currently on screen in another synced window (see ZenTabsInOtherWindows.sys.mjs).
-   A small ring at the end of the tab, or in the top corner for Essentials. Not a dashed
-   outline: Zen already uses one for tabs in developer mode. */
+   A small "two windows" icon at the end of the tab, or in the top corner for Essentials
+   and when the sidebar is collapsed. Hidden on hover to leave room for the close button. */
 
 @media (-moz-pref("zen.window-sync.indicate-tabs-in-other-windows")) {
-  .tabbrowser-tab[zen-shown-in-other-window]:not(:hover) > .tab-stack > .tab-content {
-    background-image: radial-gradient(
-      circle,
-      transparent 0 2px,
-      var(--zen-primary-color) 2.5px 3.5px,
-      transparent 4px
-    );
-    background-position: right 10px center;
-    background-repeat: no-repeat;
-    background-size: 9px 9px;
+  .tabbrowser-tab[zen-shown-in-other-window]:not(:hover) > .tab-stack > .tab-content::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 9px;
+    top: calc(50% - 7px);
+    width: 14px;
+    height: 14px;
+    background: url("chrome://browser/content/zen-images/shown-in-other-window.svg") center / contain no-repeat;
+    -moz-context-properties: fill;
+    fill: var(--zen-primary-color);
+    pointer-events: none;
   }
 
-  .tabbrowser-tab[zen-essential][zen-shown-in-other-window] > .tab-stack > .tab-content {
-    background-position: right 4px top 4px;
+  .tabbrowser-tab[zen-shown-in-other-window]:not(:hover, [zen-essential]) .tab-label-container {
+    margin-inline-end: 18px;
+  }
+
+  .tabbrowser-tab[zen-essential][zen-shown-in-other-window] > .tab-stack > .tab-content::after,
+  :root:not([zen-sidebar-expanded="true"]) .tabbrowser-tab[zen-shown-in-other-window] > .tab-stack > .tab-content::after {
+    inset-inline-end: 3px;
+    top: 3px;
+    width: 12px;
+    height: 12px;
   }
 }
