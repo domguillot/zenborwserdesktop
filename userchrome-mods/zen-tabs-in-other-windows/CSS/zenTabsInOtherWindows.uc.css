@@ -1,0 +1,32 @@
+/* ==UserScript==
+// @name           Zen : onglets affichés dans une autre fenêtre (style)
+// @description    Icône « deux fenêtres » sur les onglets marqués par zenTabsInOtherWindows.sys.mjs.
+// ==/UserScript== */
+
+/* En bout d'onglet, ou dans le coin pour les Essentials et quand la barre latérale
+   est repliée. Masquée au survol pour laisser la place au bouton de fermeture.
+   Pour changer la couleur, remplacer var(--zen-primary-color). */
+
+.tabbrowser-tab[zen-shown-in-other-window]:not(:hover) > .tab-stack > .tab-content::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 9px;
+  top: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  background-color: var(--zen-primary-color);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.2' y='4.2' width='9.6' height='8.6' rx='1.6'/%3E%3Cpath d='M5.2 4.2V3a1.8 1.8 0 0 1 1.8-1.8h6A1.8 1.8 0 0 1 14.8 3v5.4a1.8 1.8 0 0 1-1.8 1.8h-2.2'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.tabbrowser-tab[zen-shown-in-other-window]:not(:hover, [zen-essential]) .tab-label-container {
+  margin-inline-end: 18px;
+}
+
+.tabbrowser-tab[zen-essential][zen-shown-in-other-window] > .tab-stack > .tab-content::after,
+:root:not([zen-sidebar-expanded="true"]) .tabbrowser-tab[zen-shown-in-other-window] > .tab-stack > .tab-content::after {
+  inset-inline-end: 3px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+}
